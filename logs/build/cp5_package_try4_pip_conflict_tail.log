@@ -1,0 +1,11 @@
+# Excerpt: packaging attempt 4 (additionally pinned pip==24.0) fails dependency resolution.
+2.676     holoscan-cli 3.10.0 depends on pip>25.1.0
+2.678 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+Dockerfile:133
+ 132 |     RUN pip install --upgrade pip
+ 133 | >>> RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+ERROR: failed to build: failed to solve: process "/bin/sh -c pip install --no-cache-dir --user -r /tmp/requirements.txt" did not complete successfully: exit code: 1
+
+Platform: x64-workstation/dgpu
+    Status: Failure
+    Error:  Error building image: see Docker output for additional details.

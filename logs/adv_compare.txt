@@ -1,0 +1,14 @@
+# local CP3 (out_lab2/output.json) vs MAP (out_map_mednist/output.json)
+local: "AbdomenCT"
+MAP:   "AbdomenCT"
+RESULT: IDENTICAL
+model sha256 inside MAP:
+cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319  /opt/holoscan/models/classifier/classifier.zip
+model sha256 local:
+cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319  classifier.zip
+MAP package versions:
+holoscan-cli           3.10.0
+holoscan-cu12          3.10.0
+monai                  1.6.2
+monai-deploy-app-sdk   3.5.0
+torch                  2.15.0

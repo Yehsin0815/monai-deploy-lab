@@ -1,0 +1,12 @@
+# Excerpt (last lines) of `monai-deploy package` for simple_app; repetitive "writing layer" lines removed.
+#31 sending cache export 44.7s done
+#31 writing config sha256:ac7d7048fbe60f7f705b425847a701fd8eba52342830d39ef88ba64f57a3acfa 0.0s done
+#31 writing cache image manifest sha256:233efd5313d89a5803cbd885982b17dc4453bfb9f429199869906bae217b9e4c 0.0s done
+#31 DONE 45.0s
+[2026-12-05 02:21:49,756] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker image inspect simple_app-x64-workstation-dgpu-linux-amd64:1.0
+[2026-12-05 02:21:50,766] [INFO] (packager) - Build Summary:
+
+Platform: x64-workstation/dgpu
+    Status:     Succeeded
+    Docker Tag: simple_app-x64-workstation-dgpu-linux-amd64:1.0
+    Tarball:    None

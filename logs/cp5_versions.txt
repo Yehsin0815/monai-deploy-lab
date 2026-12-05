@@ -1,0 +1,5 @@
+== image used for CP6 (build 2, 8ee686668397)
+holoscan-cli         3.10.0
+holoscan-cu12        4.6.0
+monai-deploy-app-sdk 3.5.0
+pip                  26.3

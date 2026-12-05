@@ -1,0 +1,8 @@
+# local (out_lab1_modified) vs MAP overlay simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan3.10 (out_map_overlay)
+holoscan-cli         3.10.0
+holoscan-cu12        3.10.0
+monai-deploy-app-sdk 3.5.0
+46cd1c7b3113684a53e904df32182333de16b20891ba89977e20e3d125d2e943  out_lab1_modified/final_output.png
+46cd1c7b3113684a53e904df32182333de16b20891ba89977e20e3d125d2e943  out_map_overlay/final_output.png
+shape local/map: (512, 416, 3) (512, 416, 3) dtype: int32
+max abs diff: 0  pixels differing: 0 / 638976

@@ -1,0 +1,43 @@
+# Environment check (slide 9), WSL2 Ubuntu, venv ~/mlops-lab3/.venv
+# Note: Docker Desktop was not running when this file was captured, so the docker
+# server section and `docker images` failed. See logs/cp5_images.txt and
+# logs/adv_images.txt for the images built earlier.
+
+$ nvidia-smi
+bash: line 1: nvidia-smi: command not found
+[exit 127]
+
+$ docker version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:46:10 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+[exit 1]
+
+$ monai-deploy --help
+usage: monai-deploy [-h] [-l {DEBUG,INFO,WARN,ERROR,CRITICAL}]
+                    {package,run,version,nics} ...
+
+positional arguments:
+  {package,run,version,nics}
+
+options:
+  -h, --help            show this help message and exit
+  -l {DEBUG,INFO,WARN,ERROR,CRITICAL}, --log-level {DEBUG,INFO,WARN,ERROR,CRITICAL}
+                        set the logging level (default: INFO) (default: None)
+[exit 0]
+
+$ python -m pip show monai-deploy-app-sdk holoscan-cu12 holoscan-cli   (summarized)
+Name: monai-deploy-app-sdk / Version: 3.5.0
+Name: holoscan-cu12 / Version: 3.10.0
+Name: holoscan-cli / Version: 3.10.0
+[exit 0]
+
+$ python -m pip check
+No broken requirements found.
+[exit 0]

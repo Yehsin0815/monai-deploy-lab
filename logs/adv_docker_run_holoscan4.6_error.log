@@ -1,0 +1,22 @@
+2026-12-04 23:34:01 [INFO] Launching application python3 /opt/holoscan/app/mednist_classifier_monaideploy.py ...
+Traceback (most recent call last):
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/utils/module.py", line 188, in load_submodules
+    mod = import_module(name)
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/deploy/graphs/__init__.py", line 1, in <module>
+    from holoscan.graphs import *
+ModuleNotFoundError: No module named 'holoscan.graphs'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/holoscan/app/mednist_classifier_monaideploy.py", line 19, in <module>
+    from monai.deploy.conditions import CountCondition
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/__init__.py", line 102, in <module>
+    load_submodules(sys.modules[__name__], False, exclude_pattern=excludes)
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/utils/module.py", line 202, in load_submodules
+    raise type(e)(f"{e}\n{msg}").with_traceback(e.__traceback__) from e  # raise with modified message
+ModuleNotFoundError: No module named 'holoscan.graphs'
+
+Error on import of monai.deploy.graphs
+
+2026-12-04 23:34:36 [INFO] Application exited with 1.

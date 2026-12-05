@@ -1,0 +1,17 @@
+# Excerpt: packaging attempt 3 (holoscan-cu12==3.10.0 pinned in requirements.txt) fails at the SDK install step.
+#23 DONE 203.8s
+
+#24 [release 16/20] RUN pip install monai-deploy-app-sdk==3.5.0
+#24 0.712 Traceback (most recent call last):
+#24 0.712   File "/home/holoscan/.local/bin/pip", line 5, in <module>
+#24 0.712     from pip._internal.cli.main import cli
+#24 0.713 ImportError: cannot import name 'cli' from 'pip._internal.cli.main' (/usr/lib/python3/dist-packages/pip/_internal/cli/main.py)
+#24 ERROR: process "/bin/sh -c pip install monai-deploy-app-sdk==3.5.0" did not complete successfully: exit code: 1
+Dockerfile:139
+ 138 |     # Install MONAI Deploy from PyPI org
+ 139 | >>> RUN pip install monai-deploy-app-sdk==3.5.0
+ERROR: failed to build: failed to solve: process "/bin/sh -c pip install monai-deploy-app-sdk==3.5.0" did not complete successfully: exit code: 1
+
+Platform: x64-workstation/dgpu
+    Status: Failure
+    Error:  Error building image: see Docker output for additional details.

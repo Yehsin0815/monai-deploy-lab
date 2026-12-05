@@ -1,0 +1,44 @@
+/home/ssc56/mlops-lab3/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+/home/ssc56/mlops-lab3/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[info] [fragment.cpp:1186] Loading extensions from configs...
+[2026-12-05 02:02:06,356] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['examples/apps/mednist_4ops/app.py'])
+[2026-12-05 02:02:06,372] [INFO] (root) - AppContext object: AppContext(input_path=./input/sample.jpeg, output_path=./out_lab2_4ops, model_path=./classifier.zip, workdir=), triton_server_netloc=
+/home/ssc56/mlops-lab3/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+[info] [gxf_executor.cpp:400] Creating context
+[warning] [gxf_cuda.cpp:45] CUDA Runtime call cudaGetDeviceCount(&gpu_count) in line 45 of file /workspace/holoscan-sdk/src/core/gxf/gxf_cuda.cpp failed with 'CUDA driver version is insufficient for CUDA runtime version' (35).
+[warning] [gxf_cuda.cpp:45] Initializing CudaObjectHandler with support for CPU data only
+[info] [gxf_executor.cpp:2427] Activating Graph...
+[info] [gxf_executor.cpp:2607] Running Graph...
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 4 entities
+[2026-12-05 02:02:18,468] [INFO] (root) - [loader] sample.jpeg shape=(64, 64) dtype=uint8
+[2026-12-05 02:02:28,096] [INFO] (root) - [inference] AbdomenCT confidence=0.1937
+[2026-12-05 02:02:28,097] [INFO] (root) - [confidence_check] review_required=True
+[2026-12-05 02:02:28,104] [INFO] (root) - [writer] wrote out_lab2_4ops/output.json
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+[info] [gxf_executor.cpp:435] Destroying context
+{
+  "image": "sample.jpeg",
+  "prediction": "AbdomenCT",
+  "confidence": 0.1937,
+  "probabilities": {
+    "AbdomenCT": 0.1937,
+    "BreastMRI": 0.1735,
+    "CXR": 0.1555,
+    "ChestCT": 0.1468,
+    "Hand": 0.1919,
+    "HeadCT": 0.1385
+  },
+  "model_version": "1.0",
+  "model_sha256": "cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+  "device": "cpu",
+  "inference_time_ms": 8552.82,
+  "confidence_threshold": 0.9,
+  "review_required": true
+}

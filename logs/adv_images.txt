@@ -1,0 +1,2 @@
+mednist_app-x64-workstation-dgpu-linux-amd64:1.0                 580e4a393395    16.2GB    5.81GB
+mednist_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan3.10    84e61db1a262    16.4GB    5.87GB

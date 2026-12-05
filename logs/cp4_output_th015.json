@@ -1,0 +1,19 @@
+{
+  "image": "sample.jpeg",
+  "prediction": "AbdomenCT",
+  "confidence": 0.1937,
+  "probabilities": {
+    "AbdomenCT": 0.1937,
+    "BreastMRI": 0.1735,
+    "CXR": 0.1555,
+    "ChestCT": 0.1468,
+    "Hand": 0.1919,
+    "HeadCT": 0.1385
+  },
+  "model_version": "1.0",
+  "model_sha256": "cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+  "device": "cpu",
+  "inference_time_ms": 2065.05,
+  "confidence_threshold": 0.15,
+  "review_required": false
+}

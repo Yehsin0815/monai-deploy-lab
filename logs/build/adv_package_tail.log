@@ -1,0 +1,12 @@
+# Excerpt (last lines) of `monai-deploy package` for mednist_app; repetitive "writing layer" lines removed.
+#32 writing config sha256:1f82816480273a443de5eed3a0702864b1f08b8f3d5337383b0cd239574f9112 0.1s done
+#32 sending cache export 269.7s done
+#32 writing cache image manifest sha256:092c560f800b10e97ada6dd92ca3162205d9a67a71f63ee1288012043d7a20f0 0.1s done
+#32 DONE 270.4s
+[2026-12-05 03:43:54,721] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker image inspect mednist_app-x64-workstation-dgpu-linux-amd64:1.0
+[2026-12-05 03:43:56,827] [INFO] (packager) - Build Summary:
+
+Platform: x64-workstation/dgpu
+    Status:     Succeeded
+    Docker Tag: mednist_app-x64-workstation-dgpu-linux-amd64:1.0
+    Tarball:    None

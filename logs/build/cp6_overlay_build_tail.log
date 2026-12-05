@@ -1,0 +1,13 @@
+# Excerpt: docker build -f docker/Dockerfile.holoscan310 --build-arg BASE=simple_app-x64-workstation-dgpu-linux-amd64:1.0 -t ...:1.0-holoscan3.10
+#5 26.00 Found existing installation: numpy 2.5.5 -> Successfully uninstalled numpy-2.5.5
+#5 41.55 Found existing installation: holoscan-cu12 4.6.0
+#5 41.87 Successfully uninstalled holoscan-cu12-4.6.0
+#5 42.98 tifffile 2026.11.26 requires numpy>=2.1, but you have numpy 1.26.4 which is incompatible.
+#5 42.98 scipy 1.18.1 requires numpy<2.8,>=2.0.0, but you have numpy 1.26.4 which is incompatible.
+#5 42.98 Successfully installed holoscan-cu12-3.10.0 numpy-1.26.4
+#5 43.71 holoscan-cli         3.10.0
+#5 43.71 holoscan-cu12        3.10.0
+#5 43.71 monai-deploy-app-sdk 3.5.0
+#5 DONE 50.0s
+#6 naming to docker.io/library/simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan3.10 done
+#6 DONE 11.4s
