@@ -1,0 +1,8 @@
+# Workaround: monai-deploy package installs the latest holoscan-cu12 (4.6.0) because
+# monai-deploy-app-sdk 3.5.0 leaves it unpinned; pinning it in requirements.txt breaks
+# the packager's later "pip install" step. This layer swaps in holoscan-cu12 3.10.0
+# (the version the course uses) on top of the packaged MAP, keeping its manifest.
+ARG BASE
+FROM ${BASE}
+RUN python3 -m pip install --user --no-cache-dir "holoscan-cu12==3.10.0" "holoscan-cli==3.10.0" \
+ && python3 -m pip list 2>/dev/null | grep -i -E "^(holoscan|monai|torch)"

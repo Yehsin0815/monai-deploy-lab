@@ -5,3 +5,4 @@ highdicom>=0.18.2
 SimpleITK>=2.0.0
 setuptools>=59.5.0 # for pkg_resources
 
+holoscan-cli==3.10.0
