@@ -1,0 +1,7 @@
+# model files and generated outputs are not committed
+*.zip
+*.ts
+*.pt
+out_*/
+__pycache__/
+.venv/
