@@ -12,6 +12,7 @@
 import logging
 from pathlib import Path
 
+from clip_operator import IntensityClipOperator
 from gaussian_operator import GaussianOperator
 from median_operator import MedianOperator
 from sobel_operator import SobelOperator
@@ -37,7 +38,7 @@ class App(Application):
     version = "0.1.0"
 
     def compose(self):
-        """This application has three operators.
+        """This application has four operators (Lab 1: IntensityClipOperator added).
 
         Each operator has a single input and a single output port.
         Each operator performs some kind of image processing function.
@@ -54,7 +55,8 @@ class App(Application):
         # Also note the CountCondition of 1 on the first operator, indicating to the application executor
         # to invoke this operator, hence the pipeline, only once.
         sobel_op = SobelOperator(self, CountCondition(self, 1), input_path=sample_data_path, name="sobel_op")
-        median_op = MedianOperator(self, name="median_op")
+        median_op = MedianOperator(self, kernel_size=5, name="median_op")
+        clip_op = IntensityClipOperator(self, low_percentile=2.0, high_percentile=98.0, name="clip_op")
         gaussian_op = GaussianOperator(self, output_folder=output_data_path, name="gaussian_op")
         self.add_flow(
             sobel_op,
@@ -63,8 +65,16 @@ class App(Application):
                 ("out1", "in1"),
             },
         )
+        # Lab 1 modification: Sobel -> Median(5x5) -> IntensityClip -> Gaussian
         self.add_flow(
             median_op,
+            clip_op,
+            {
+                ("out1", "in1"),
+            },
+        )
+        self.add_flow(
+            clip_op,
             gaussian_op,
             {
                 (

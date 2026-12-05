@@ -23,14 +23,16 @@ class MedianOperator(Operator):
     """
 
     # Define __init__ method with super().__init__() if you want to override the default behavior.
-    def __init__(self, fragment: Fragment, *args, **kwargs):
+    def __init__(self, fragment: Fragment, *args, kernel_size: int = 3, **kwargs):
         """Create an instance to be part of the given application (fragment).
 
         Args:
             fragment (Fragment): The instance of Application class which is derived from Fragment
+            kernel_size (int): Size of the square median filter window, applied per color channel.
         """
 
         self.index = 0
+        self.kernel_size = kernel_size
 
         # Need to call the base class constructor last
         super().__init__(fragment, *args, **kwargs)
@@ -40,10 +42,14 @@ class MedianOperator(Operator):
         spec.output("out1")
 
     def compute(self, op_input, op_output, context):
+        import numpy as np
         from skimage.filters import median
 
         self.index += 1
         print(f"Number of times operator {self.name} whose class is defined in {__name__} called: {self.index}")
         data_in = op_input.receive("in1")
-        data_out = median(data_in)
+        # k x k window in the image plane, 1 along the channel axis (per-channel filtering)
+        footprint = np.ones((self.kernel_size, self.kernel_size, 1), dtype=bool)
+        data_out = median(data_in, footprint=footprint)
+        print(f"[{self.name}] median kernel_size = {self.kernel_size}")
         op_output.emit(data_out, "out1")
